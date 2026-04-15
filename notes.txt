@@ -1,0 +1,102 @@
+1️⃣ Why the service layer exists
+
+Your note:
+
+service layers exists for creating business logic not mixing with routes only pure business logic
+
+Polished version:
+
+The service layer exists to handle all business logic in one place, separate from the API routes.
+Routes only handle HTTP requests/responses, while services handle data validation, rules, calculations, and DB interactions.
+This makes code easier to test, maintain, and reuse.
+
+2️⃣ Why soft delete instead of hard delete
+
+Your note:
+
+hard delete can actually interrupt the business logic which can loss the data information and insights
+
+Polished version:
+
+Soft delete keeps the record in the database but marks it as inactive (e.g., is_active = False).
+Hard delete removes data permanently, which can break historical records, analytics, and auditing.
+Soft delete ensures business continuity and traceability.
+
+3️⃣ Why IntegrityError happens
+
+Your note:
+
+it provides the inforamtion whether the error is happened due to intergration of database or anyother erros.
+
+Polished version:
+
+IntegrityError occurs when the database constraints are violated (e.g., unique fields, foreign keys, not-null).
+Catching it allows the backend to handle constraint violations gracefully instead of crashing, and return meaningful errors to the client.
+
+4️⃣ How DB session flows through Depends
+
+Your note:
+
+db session flow through depend call the function yield get_db() which return data when we actually trigger the db
+
+Polished version:
+
+The DB session is provided to routes via FastAPI's dependency injection (Depends(get_db)).
+get_db() is a generator that yields a session, ensures commit/rollback, and closes the session automatically after the request.
+This ensures safe and consistent access to the database for each request.
+
+💡 Extra tip for your notes:
+Add a small diagram in words or on paper:
+
+Client -> Route -> Service -> DB Session -> Database
+             ^          ^
+           Validation  Business Logic
+
+
+This visual memory sticks in interviews.
+
+
+
+3️⃣ Departments
+
+OPD
+
+Emergency
+
+Dental
+
+Pediatrics
+
+4️⃣ Appointments (CORE LOGIC)
+
+This is where backend skill shows.
+
+Business rules:
+
+Doctor cannot have overlapping appointments
+
+Appointment must be future date
+
+Status: scheduled / completed / cancelled
+
+
+❓ .get() vs .filter().first() — which is better?
+
+Both are valid.
+
+Method	When to use
+db.get(Model, id)	Primary key lookup only (fastest)
+.filter().first()	When adding extra conditions
+
+
+Assigning department = updating department_id
+
+REST prefers resource updates, not action endpoints
+
+PATCH /doctors/{id} with { "department_id": 2 } is perfect
+
+
+jwt - json web tokens( a signed proof of identity)
+
+who is this requesting coming from and what are they allowed to do 
+
